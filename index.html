@@ -244,9 +244,15 @@ const $ = id => document.getElementById(id);
    Firebase console > Project settings > Your apps > Web app > firebaseConfig
    Leave as null to run on this phone only.
    ========================================================== */
-const FIREBASE_CONFIG = null;
-
-let db = null;
+const FIREBASE_CONFIG = {
+  apiKey: "AIzaSyDKyAupYwjjyrZLkPGz790G_Pq7abFGCCNo",
+  authDomain: "myshop-fad27.firebaseapp.com",
+  databaseURL: "https://myshop-fad27-default-rtdb.firebaseio.com",
+  projectId: "myshop-fad27",
+  storageBucket: "myshop-fad27.firebasestorage.app",
+  messagingSenderId: "352630378185",
+  appId: "1:352630378185:web:4f7c7ba993025fbc0b8718"
+};
 try{
   if(FIREBASE_CONFIG && window.firebase){ firebase.initializeApp(FIREBASE_CONFIG); db = firebase.database(); }
 }catch(e){ db = null; }
