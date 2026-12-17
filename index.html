@@ -1067,7 +1067,7 @@ if(auth){
         const c = (err && err.code) || 'unknown';
         let m = 'Login nahi hua (' + c + ')';
         if(c === 'auth/invalid-credential' || c === 'auth/wrong-password' || c === 'auth/user-not-found' || c === 'auth/invalid-login-credentials') m = 'Email ya password galat hai (' + c + ')';
-        else if(c === 'auth/api-key-not-valid.-please-pass-a-valid-api-key.' || c === 'auth/invalid-api-key') m = 'apiKey galat hai (' + c + ')';
+        else if(c.indexOf('auth/api-key-not-valid') === 0 || c === 'auth/invalid-api-key') m = 'apiKey galat hai (' + c + ') [v5 key: ' + FIREBASE_CONFIG.apiKey + ']';
         else if(c === 'auth/operation-not-allowed') m = 'Firebase mein Email/Password enable nahi hai';
         else if(c === 'auth/network-request-failed') m = 'Internet masla (' + c + ')';
         toast(m);
